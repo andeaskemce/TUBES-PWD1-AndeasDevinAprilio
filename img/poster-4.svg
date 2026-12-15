@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b59"/><stop offset="1" stop-color="#36b9d5"/></linearGradient><radialGradient id="glow"><stop stop-color="#ed65a5" stop-opacity=".95"/><stop offset="1" stop-color="#ed65a5" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><circle cx="420" cy="300" r="230" fill="url(#glow)"/>
+<path d="M0 690 Q150 550 280 700 T600 650 V900 H0Z" fill="#071b31" opacity=".45"/>
+<circle cx="300" cy="365" r="132" fill="#ed65a5" opacity=".18"/>
+<path d="M190 590 Q210 430 300 420 Q390 430 410 590 L470 780 H130Z" fill="#101d35" opacity=".86"/>
+<path d="M220 500 Q300 385 380 500 L355 610 H245Z" fill="#36b9d5" opacity=".9"/>
+<path d="M235 345 Q220 220 310 205 Q405 220 380 360 L355 440 Q300 490 245 430Z" fill="#f0c6a6"/>
+<path d="M220 350 Q185 225 295 175 Q410 180 392 345 L355 300 L320 255 L275 320 L235 385Z" fill="#17233e"/>
+<path d="M260 365 Q278 350 292 365 M320 365 Q340 350 354 365" stroke="#18243a" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M286 410 Q305 420 324 408" stroke="#a34d57" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g fill="#ed65a5" opacity=".9"><path d="M80 180 l14 35 35 14 -35 14 -14 35 -14 -35 -35 -14 35 -14Z"/><path d="M500 460 l10 24 24 10 -24 10 -10 24 -10 -24 -24 -10 24 -10Z"/></g>
+<text x="42" y="72" fill="#ffffff" font-family="Arial,sans-serif" font-size="20" letter-spacing="7">TUBES ORIGINAL SERIES</text>
+<text x="42" y="790" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold" font-size="54">NEON</text>
+<text x="42" y="850" fill="#ed65a5" font-family="Arial,sans-serif" font-weight="bold" font-size="42">District</text>
+<text x="525" y="840" text-anchor="middle" fill="#ffffff" opacity=".8" font-size="46">⌁</text>
+</svg>
