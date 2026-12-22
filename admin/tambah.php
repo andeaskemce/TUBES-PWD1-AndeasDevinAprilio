@@ -13,7 +13,7 @@ $anime = [
     'genre' => '',
     'release_year' => date('Y'),
     'rating' => '8.0',
-    'status' => 'Ongoing',
+    'status' => in_array($_GET['status'] ?? '', ['Ongoing', 'Completed', 'Upcoming'], true) ? $_GET['status'] : 'Ongoing',
     'poster' => 'poster-1.svg',
     'video_url' => '',
     'synopsis' => ''
@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new RuntimeException('Rating harus antara 0 sampai 10.');
         }
 
-        if (!in_array($anime['status'], ['Ongoing', 'Completed'], true)) {
+        if (!in_array($anime['status'], ['Ongoing', 'Completed', 'Upcoming'], true)) {
             throw new RuntimeException('Status anime tidak valid.');
         }
 
@@ -211,6 +211,10 @@ include __DIR__ . '/_header.php';
 
                     <option value="Completed" <?= $anime['status'] === 'Completed' ? 'selected' : '' ?>>
                         Completed
+                    </option>
+
+                    <option value="Upcoming" <?= $anime['status'] === 'Upcoming' ? 'selected' : '' ?>>
+                        Upcoming
                     </option>
 
                 </select>

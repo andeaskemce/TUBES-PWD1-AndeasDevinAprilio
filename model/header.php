@@ -43,6 +43,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <a href="katalog.php?sort=popular">Populer</a>
 
+        <a href="favorit.php">Favorit</a>
+
         <a href="tentang.php">Tentang</a>
 
     </nav>

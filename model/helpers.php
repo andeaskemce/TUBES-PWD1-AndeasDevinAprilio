@@ -78,3 +78,51 @@ function upload_poster($file): ?string
 
     return $fileName;
 }
+
+
+// Mengambil nilai pengaturan dari tabel settings
+function get_setting($pdo, string $key, string $default = ''): string
+{
+    try {
+        $stmt = $pdo->prepare('SELECT setting_value FROM settings WHERE setting_key = ? LIMIT 1');
+        $stmt->execute([$key]);
+        $value = $stmt->fetchColumn();
+
+        return ($value === false || $value === null) ? $default : (string) $value;
+    } catch (Throwable $e) {
+        return $default;
+    }
+}
+
+// Menyimpan nilai pengaturan ke tabel settings
+function set_setting($pdo, string $key, string $value): void
+{
+    $stmt = $pdo->prepare('INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
+    $stmt->execute([$key, $value]);
+}
+
+// Mengambil ID pengunjung dari cookie (null jika belum ada)
+function visitor_id(): ?string
+{
+    $value = $_COOKIE['visitor_id'] ?? '';
+
+    return preg_match('/^[a-f0-9]{32}$/', $value) ? $value : null;
+}
+
+// Membuat ID pengunjung baru bila belum ada. Harus dipanggil sebelum output HTML.
+function ensure_visitor_id(): string
+{
+    $id = visitor_id();
+
+    if ($id === null) {
+        $id = bin2hex(random_bytes(16));
+        setcookie('visitor_id', $id, [
+            'expires' => time() + 60 * 60 * 24 * 365,
+            'path' => '/',
+            'httponly' => true,
+            'samesite' => 'Lax'
+        ]);
+    }
+
+    return $id;
+}

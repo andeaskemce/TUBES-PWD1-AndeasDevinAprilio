@@ -26,6 +26,15 @@ if (!$anime) {
 // Judul halaman
 $pageTitle = $anime['title'] . ' — Tubes';
 
+// Mengecek apakah anime sudah difavoritkan oleh pengunjung ini
+$isFavorite = false;
+$visitorId = visitor_id();
+if ($visitorId !== null && $anime['status'] !== 'Upcoming') {
+    $favStmt = $pdo->prepare('SELECT 1 FROM favorites WHERE visitor_id = ? AND anime_id = ? LIMIT 1');
+    $favStmt->execute([$visitorId, $anime['id']]);
+    $isFavorite = (bool) $favStmt->fetchColumn();
+}
+
 // Memanggil header
 include __DIR__ . '/model/header.php';
 
@@ -90,6 +99,22 @@ include __DIR__ . '/model/header.php';
             <p class="muted">
                 Video belum ditambahkan oleh admin.
             </p>
+
+        <?php endif; ?>
+
+        <?php if ($anime['status'] !== 'Upcoming'): ?>
+
+            <form method="post" action="favorit_toggle.php" class="fav-form">
+                <input type="hidden" name="id" value="<?= (int) $anime['id'] ?>">
+                <input type="hidden" name="back" value="detail.php?id=<?= (int) $anime['id'] ?>">
+                <button type="submit" class="btn btn-primary">
+                    <?= $isFavorite ? '♥ Hapus dari Favorit' : '♡ Tambah ke Favorit' ?>
+                </button>
+            </form>
+
+        <?php else: ?>
+
+            <p class="muted">Anime yang belum rilis belum bisa difavoritkan.</p>
 
         <?php endif; ?>
 

@@ -6,11 +6,25 @@ require __DIR__ . '/_init.php';
 $adminTitle = 'Data Anime';
 
 // Mengambil seluruh data anime
-$rows = $pdo->query("
-    SELECT *
-    FROM anime
-    ORDER BY created_at DESC
-")->fetchAll();
+$allowedStatus = ['Ongoing', 'Completed', 'Upcoming'];
+$filterStatus = in_array($_GET['status'] ?? '', $allowedStatus, true) ? $_GET['status'] : '';
+
+if ($filterStatus !== '') {
+    $stmt = $pdo->prepare("
+        SELECT *
+        FROM anime
+        WHERE status = ?
+        ORDER BY created_at DESC
+    ");
+    $stmt->execute([$filterStatus]);
+    $rows = $stmt->fetchAll();
+} else {
+    $rows = $pdo->query("
+        SELECT *
+        FROM anime
+        ORDER BY created_at DESC
+    ")->fetchAll();
+}
 
 // Memanggil header admin
 include __DIR__ . '/_header.php';
@@ -23,14 +37,14 @@ include __DIR__ . '/_header.php';
 
         <span class="eyebrow">KELOLA KONTEN</span>
 
-        <h1>Data Anime</h1>
+        <h1><?= $filterStatus === 'Upcoming' ? 'Segera Tayang' : 'Data Anime' ?></h1>
 
         <p>Tambah, ubah, dan hapus data anime.</p>
 
     </div>
 
-    <a class="btn btn-primary" href="tambah.php">
-        ＋ Tambah Anime
+    <a class="btn btn-primary" href="tambah.php<?= $filterStatus === 'Upcoming' ? '?status=Upcoming' : '' ?>">
+        <?= $filterStatus === 'Upcoming' ? '＋ Tambah Upcoming' : '＋ Tambah Anime' ?>
     </a>
 
 </div>

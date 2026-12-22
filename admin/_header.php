@@ -62,6 +62,14 @@ $adminTitle = $adminTitle ?? 'Dashboard';
             ▣ Data Anime
         </a>
 
+        <a href="anime.php?status=Upcoming">
+            ◷ Segera Tayang
+        </a>
+
+        <a href="pengaturan.php">
+            ✎ Pengaturan Tampilan
+        </a>
+
         <a href="../index.php" target="_blank">
             ↗ Lihat Website
         </a>
